@@ -213,7 +213,7 @@ body.lock{overflow:hidden}
   .row .info .lbl{display:none}
 }
 /* ====== PERJALANAN: WORK → MARKS → OTHER SIDE ====== */
-.journey{position:relative;z-index:7;height:calc(100svh + 360svh);background-color:#0a0a0a;color:var(--wh)}
+.journey{position:relative;z-index:7;height:calc(100svh + 420svh);background-color:#0a0a0a;color:var(--wh)}
 .jpin{position:sticky;top:0;height:100svh;overflow:hidden}
 .jmark{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -226,14 +226,28 @@ body.lock{overflow:hidden}
 #hlab{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:6px 9px;background:#f2f2ee;color:#0a0a0a;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .2s}
 #hlab.on{opacity:1}
 @media(hover:none){#hlab{display:none}}
-/* penunjuk posisi di perjalanan Work → Marks → Other side */
-.jnav{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:12;display:grid;grid-template-columns:repeat(3,auto);column-gap:22px;row-gap:8px;justify-items:center;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
-.jnav button{white-space:nowrap;background:none;border:0;padding:6px 2px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;opacity:.35;cursor:pointer;transition:opacity .3s}
-.jnav button.on{opacity:1}.jnav button:hover{opacity:.8}
-.jbar{grid-column:1/-1;width:100%;height:1px;background:rgba(242,242,238,.18)}
-.jbar i{display:block;height:100%;width:100%;background:#f2f2ee;transform-origin:0 50%;transform:scaleX(0)}
-.jhint{grid-column:1/-1;opacity:.6;display:none}
-@media(hover:none){.jhint{display:block}}
+/* ====== WORK: VORTEX — cahaya di ujung terowongan, info proyek & penggaris ====== */
+.vxglow{position:absolute;left:50%;top:50%;width:min(90vmin,900px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,#fff 0 1.2%,rgba(255,240,225,.85) 2.5%,rgba(255,200,160,.25) 9%,rgba(255,160,110,.06) 26%,transparent 55%),
+  repeating-conic-gradient(from 0deg,rgba(255,235,215,.07) 0 1.5deg,transparent 1.5deg 9deg);
+  -webkit-mask:radial-gradient(circle,#000 0 8%,transparent 46%);mask:radial-gradient(circle,#000 0 8%,transparent 46%);animation:vxSpin 60s linear infinite}
+@keyframes vxSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#wgl{z-index:1}
+.vxinfo{position:absolute;left:max(2vw,16px);bottom:clamp(22px,4vh,44px);z-index:3;pointer-events:none;max-width:min(70vw,900px)}
+.vxidx{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;opacity:.7;margin-bottom:6px}
+.vxname{display:flex;align-items:center;gap:.18em;margin:0;font:400 clamp(44px,7.4vw,128px)/.9 var(--cond);text-transform:none;letter-spacing:-.005em}
+.vxname i{flex:none;width:.16em;height:.16em;border-radius:50%;margin-right:.08em;background:#ff6a1a}
+.vxmeta{margin:12px 0 0;font:500 12px/1.3 var(--mono);letter-spacing:.03em}
+.vxhint{margin:14px 0 0;font:400 11px/1 var(--mono);opacity:.5}
+.vxhint::before{content:"";display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+.vxinfo.in .vxname,.vxinfo.in .vxmeta,.vxinfo.in .vxidx{animation:vxIn .6s cubic-bezier(.2,.8,.2,1) both}
+.vxinfo.in .vxmeta{animation-delay:.06s}
+@keyframes vxIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+.vxrule{position:absolute;right:max(2vw,16px);bottom:clamp(22px,4vh,44px);z-index:3;display:flex;align-items:flex-end;gap:9px;height:22px}
+.vxrule i{display:block;width:1px;height:10px;background:rgba(242,242,238,.45);cursor:pointer;position:relative;transition:height .3s,background .3s}
+.vxrule i::after{content:"";position:absolute;inset:-8px -5px}
+.vxrule i.on{height:22px;background:#ff6a1a}
+@media(max-width:700px){.vxhint{display:none}.vxmeta{font-size:11px}.vxrule{gap:7px}}
 /* ====== HERO: ikon muncul mengikuti kursor ====== */
 .trail{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .trail .ic{position:absolute;left:0;top:0;width:clamp(72px,9vw,150px);aspect-ratio:1;margin:calc(clamp(72px,9vw,150px)/-2) 0 0 calc(clamp(72px,9vw,150px)/-2);color:var(--c,#f2f2ee);will-change:transform,opacity}
@@ -454,7 +468,14 @@ footer[data-mode] #flogoCv{touch-action:none}
     <h2 class="sr">Work</h2>
     <canvas id="wgl" aria-hidden="true"></canvas>
     <ul class="rows" id="rows"></ul>
-    <nav class="jnav" id="jnav" aria-label="Section progress"><button data-f="0">Work</button><button data-f="1">Other side</button><span class="jbar"><i id="jbarI"></i></span><span class="jhint" id="jhint"></span></nav>
+    <div class="vxglow" aria-hidden="true"></div>
+    <div class="vxinfo" id="vxInfo" aria-live="polite">
+     <span class="vxidx" id="vxIdx">01 / 08</span>
+     <h3 class="vxname"><i id="vxDot"></i><span id="vxName"></span></h3>
+     <p class="vxmeta" id="vxMeta"></p>
+     <p class="vxhint">Scroll to travel · click a card to open</p>
+    </div>
+    <div class="vxrule" id="vxRule" aria-hidden="true"></div>
    </div>
   </section>
   <section class="gate" id="other" aria-label="Other side">
@@ -734,59 +755,52 @@ loop();
 const hlab=document.getElementById("hlab");let hlx=0,hly=0;
 addEventListener("pointermove",e=>{hlx=e.clientX;hly=e.clientY;if(hlab.classList.contains("on"))hlab.style.transform=`translate(${hlx+16}px,${hly+18}px)`},{passive:true});
 const hLabel=t=>{if(t){hlab.textContent=t;hlab.style.transform=`translate(${hlx+16}px,${hly+18}px)`;hlab.classList.add("on")}else hlab.classList.remove("on")};
-/* ====== PERJALANAN: WORK → MARKS → OTHER SIDE dalam satu panggung ======
-   Satu section panjang dengan satu layar yang menempel. Urutan scroll:
-   spiral cover (Work) → semua cover tersedot jadi satu titik → dari titik itu orbit logo (Marks) mekar →
-   logo tersedot ke lubang hitam → lubang hitam menjadi portal 3D (Other Side), klik untuk masuk. */
+/* ====== WORK: VORTEX ======
+   Terowongan gelap dengan cahaya di ujungnya. Cover proyek tersusun memutar di dinding terowongan pada
+   kedalaman berbeda; scroll membawa kamera maju menembus terowongan, proyek demi proyek. Cover sedikit
+   melengkung dan menghadap ke arah cahaya. Judul, nomor & meta proyek yang sedang di depan tampil di kiri bawah,
+   penggaris progres di kanan bawah. Klik cover untuk membuka studi kasus. Scroll ke atas = mundur. */
 const jEl=document.getElementById("journey"),DN=projects.length;
-const JB={w:1};      /* batas fase: spiral → titik → portal (progres 0..1) */
 const jRun=()=>Math.max(1,jEl.offsetHeight-innerHeight);
 const jP=()=>clamp(-jEl.getBoundingClientRect().top/jRun());
 const jY=f=>jEl.getBoundingClientRect().top+scrollY+jRun()*f;
 const sm=x=>x*x*(3-2*x),seg=(p,a,b)=>clamp((p-a)/(b-a));
-/* penanda anchor (#work, #marks, #other) diletakkan di posisi fasenya */
-let spDrift=0;
-/* 8 kartu, tanpa duplikat. Progres scroll 0..1 memutar spiral dari kartu pertama sampai terakhir di depan;
-   scroll ke atas memutar balik. Arah putaran: searah jarum jam dilihat dari atas. */
-const CNT=DN,CEN=Math.floor(CNT/2),FRONT=1.85;
-const offAt=p=>p*(CNT-1)-CEN+FRONT;
-const workY=i=>jY(CNT>1?i/(CNT-1):0);
-/* ---- WORK: spiral 3D (WebGL) ---- */
+const workY=i=>jY(DN>1?i/(DN-1):0);
 {
 const cv=document.getElementById("wgl"),gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});
+const vxIdx=document.getElementById("vxIdx"),vxName=document.getElementById("vxName"),vxMeta=document.getElementById("vxMeta"),vxDot=document.getElementById("vxDot"),vxRule=document.getElementById("vxRule"),vxInfo=document.getElementById("vxInfo");
+vxRule.innerHTML=projects.map(()=>"<i></i>").join("");const ticks=[...vxRule.children];
+let act=-1;
+const setActive=i=>{if(i===act)return;act=i;const p=projects[i];
+  vxInfo.classList.remove("in");void vxInfo.offsetWidth;
+  vxIdx.textContent=`${pad(i+1)} / ${pad(DN)}`;vxName.textContent=p.name;vxMeta.textContent=`${p.type} · ${p.with} · ${p.year}`;vxDot.style.background=p.c[0];
+  vxInfo.classList.add("in");ticks.forEach((t,k)=>t.classList.toggle("on",k===i))};
+setActive(0);
 if(!gl){jEl.classList.add("nogl")}else{
  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
  const prog=gl.createProgram();
  gl.attachShader(prog,sh(gl.VERTEX_SHADER,`
-  attribute vec2 aUV;uniform vec3 uPos;uniform float uRot,uRoll,uBend,uSpeed,uF,uA,uCol;uniform vec2 uScale;varying vec2 vUV;
-  #define PI 3.14159265
-  void main(){vec3 l=vec3((aUV.x-.5)*uScale.x,(aUV.y-.5)*uScale.y,sin(aUV.x*PI)*.2*uScale.y);
-   float cr=cos(uRoll),sr=sin(uRoll);l.xy=vec2(cr*l.x-sr*l.y,sr*l.x+cr*l.y);   /* miring searah pusaran */
-   float c=cos(uRot),s=sin(uRot);vec3 w=vec3(c*l.x+s*l.z,l.y,-s*l.x+c*l.z)+uPos;
-   vec3 v=w-vec3(0.,0.,8.);
-   float yy=uPos.y+l.y;v.x+=yy*yy*.1*uBend;   /* bukan pow(): pow dengan bilangan negatif = NaN di GPU Windows */
-   v.x+=sin(aUV.y*PI)*uSpeed*2.;
-   float n=.1,f=100.;gl_Position=vec4(uF*v.x/uA,uF*v.y,v.z*(f+n)/(n-f)+2.*f*n/(n-f),-v.z);vUV=aUV;}`));
+  attribute vec2 aUV;uniform vec3 uC;uniform vec2 uS;uniform float uYaw,uPitch,uBend,uF,uA;varying vec2 vUV;varying float vZ;
+  void main(){vec3 l=vec3((aUV.x-.5)*uS.x,(aUV.y-.5)*uS.y,0.);
+   l.z=l.x*l.x*uBend;                                   /* melengkung: tepi kiri-kanan maju sedikit */
+   float cy=cos(uYaw),sy=sin(uYaw);l=vec3(cy*l.x+sy*l.z,l.y,-sy*l.x+cy*l.z);
+   float cp=cos(uPitch),sp=sin(uPitch);l=vec3(l.x,cp*l.y-sp*l.z,sp*l.y+cp*l.z);
+   vec3 v=l+uC;float n=.05,f=80.;
+   gl_Position=vec4(uF*v.x/uA,uF*v.y,v.z*(f+n)/(n-f)+2.*f*n/(n-f),-v.z);vUV=aUV;vZ=-v.z;}`));
  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`
-  precision highp float;uniform sampler2D uT;uniform float uZoom,uReveal,uCol;varying vec2 vUV;
-  float rr(vec2 uv,vec2 sz,float r){vec2 d=abs(uv-.5)-sz*.5+r;return length(max(d,0.))-r;}
-  void main(){vec2 uv=vec2(vUV.x,1.-vUV.y);vec4 col;
-   if(gl_FrontFacing){col=texture2D(uT,(uv-.5)/uZoom+.5);}
-   else{float o=40./1024.;vec4 c=vec4(0.);
-    c+=texture2D(uT,uv+vec2(-o,-o));c+=2.*texture2D(uT,uv+vec2(0.,-o));c+=texture2D(uT,uv+vec2(o,-o));
-    c+=2.*texture2D(uT,uv+vec2(-o,0.));c+=4.*texture2D(uT,uv);c+=2.*texture2D(uT,uv+vec2(o,0.));
-    c+=texture2D(uT,uv+vec2(-o,o));c+=2.*texture2D(uT,uv+vec2(0.,o));c+=texture2D(uT,uv+vec2(o,o));col=c/16.;}
-   float rv=clamp(uReveal,0.,1.),sdf=rr(vUV,vec2(rv),.05*rv);
-   float a=(1.-smoothstep(0.,.002,sdf))*smoothstep(.1,1.,uReveal)*(1.-smoothstep(.75,1.,uCol));
-   gl_FragColor=vec4(col.rgb*(1.-uCol*.5),a);}`));
+  precision highp float;uniform sampler2D uT;uniform float uAlpha,uHov,uFar;uniform vec2 uAsp;varying vec2 vUV;varying float vZ;
+  void main(){vec2 d=abs(vUV-.5)*uAsp-(uAsp*.5-.03);if(length(max(d,0.))>.03)discard;
+   vec3 c=texture2D(uT,vec2(vUV.x,1.-vUV.y)).rgb;
+   float fog=1.-smoothstep(4.,uFar,vZ);                 /* makin jauh makin gelap */
+   gl_FragColor=vec4(c*(.18+.82*fog)*(1.+uHov*.15),uAlpha);}`));
  gl.linkProgram(prog);gl.useProgram(prog);
- const SX=16,SY=8,V=[],I=[];for(let y=0;y<=SY;y++)for(let x=0;x<=SX;x++)V.push(x/SX,y/SY);
+ const SX=24,SY=4,V=[],I=[];for(let y=0;y<=SY;y++)for(let x=0;x<=SX;x++)V.push(x/SX,y/SY);
  for(let y=0;y<SY;y++)for(let x=0;x<SX;x++){const a=y*(SX+1)+x,b=a+1,c=a+SX+1,d=c+1;I.push(a,b,c,b,d,c)}
  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
  const aUV=gl.getAttribLocation(prog,"aUV");gl.enableVertexAttribArray(aUV);gl.vertexAttribPointer(aUV,2,gl.FLOAT,false,0,0);
- const U={};for(const n of ["uPos","uRot","uRoll","uBend","uSpeed","uF","uA","uScale","uT","uZoom","uReveal","uCol"])U[n]=gl.getUniformLocation(prog,n);
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
+ const U={};for(const n of ["uC","uS","uYaw","uPitch","uBend","uF","uA","uT","uAlpha","uHov","uFar","uAsp"])U[n]=gl.getUniformLocation(prog,n);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const TW=1088,TH=640;
  const ART={0:(a,b)=>`<g stroke="${b}" stroke-width=".8" opacity=".3">${[...Array(13)].map((_,i)=>`<path d="M${i*13.3} 0V120M0 ${i*10}H160"/>`).join("")}</g><path d="M55 92V28L105 92V28" fill="none" stroke="${b}" stroke-width="12"/>`,
   1:(a,b)=>`<path d="M34 56c15-22 31-22 46 0s31 22 46 0" fill="none" stroke="#f2f2ee" stroke-width="10" stroke-linecap="round"/><path d="M34 78c15-15 31-15 46 0s31 15 46 0" fill="none" stroke="${b}" stroke-width="8" stroke-linecap="round"/>`,
@@ -805,46 +819,37 @@ if(!gl){jEl.classList.add("nogl")}else{
    const s=p.shots&&p.shots.find(x=>!x.video);
    if(s){const im=new Image();im.onload=()=>{const k=Math.max(TW/im.width,TH/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(TW-w)/2,(TH-h)/2,w,h);up()};im.onerror=fallback;im.src=s.src}else fallback();
    return t});
- const planes=[...Array(CNT)].map((_,k)=>({k,p:k,hover:0,hid:1,hidT:1,delay:(k%4)*50}));
- let W=0,H=0,dpr=1,F=1,A=1,on=false,off=0,speed=0,lastOff=null,hot=-1,mx=-9,my=-9,revealed=false,last=performance.now();
+ /* susunan terowongan: kartu ke-i berada di kedalaman i*DZ, memutar sudut ANG per kartu */
+ const DZ=2.6,ANG=2.15,Z0=4.3;
+ let W=0,H=0,dpr=1,F=1,A=1,on=false,camZ=0,hot=-1,mx=-9,my=-9,last=performance.now(),cards=[];
  const size=()=>{dpr=Math.min(innerWidth<700?1.5:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr|0;cv.height=H*dpr|0;gl.viewport(0,0,cv.width,cv.height);
-   A=W/H;F=1/Math.tan((W<900?45:35)*Math.PI/360)};
+   A=W/H;F=1/Math.tan((W<700?70:52)*Math.PI/360)};
  new ResizeObserver(size).observe(cv);size();
- const SCX=1.7,SCY=1,GAP=.5,AGAP=.85,RAD=2;
- /* penunjuk: Work (progres putaran) · Other side (lompat ke gerbang) */
- const jnav=document.getElementById("jnav"),jbar=document.getElementById("jbarI");
- jnav.querySelector('[data-f="0"]').classList.add("on");document.getElementById("jhint").textContent="Tap a cover to open";
- jnav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const el=b.dataset.f==="1"?document.getElementById("other"):null,y=el?el.getBoundingClientRect().top+scrollY:jY(0);lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:"smooth"})});
- const place=pl=>{const B=pl.k-off-CEN,dir=pl.hidT?1.5:-1.5;
-   const y=(B+FRONT)*GAP-pl.hid*dir,G=RAD*(1-pl.hid/2),a=-B*AGAP;   /* kartu yang di depan selalu di tengah layar */   /* tanda minus = arah putar dibalik */
-   return {x:Math.cos(a)*G,y,z:Math.sin(a)*G,rot:-a+Math.PI/2,roll:0,sc:1}};
- const proj=(x,y,z)=>{const vz=z-8;return [F*x/A/(-vz),F*y/(-vz)]};
- const frame=now=>{const dt=Math.min(50,now-last);last=now;const P=jP();
-   const tgt=offAt(P);if(lastOff===null)off=tgt;
-   const prev=off;off+=(tgt-off)*(reduce?1:.1);const d=off-prev;lastOff=off;
-   speed+=((reduce?0:Math.max(-.3,Math.min(.3,d*3)))-speed)*.12;
-   if(!revealed&&on){revealed=true;planes.forEach(pl=>setTimeout(()=>{pl.hidT=0},pl.delay+100))}
-   for(const pl of planes){pl.hid+=(pl.hidT-pl.hid)*(1-Math.pow(.95,dt*.15));pl.P=place(pl)}
+ const proj=(x,y,z)=>[F*x/A/(-z),F*y/(-z)];
+ const frame=now=>{const dt=Math.min(50,now-last);last=now;const P=jP(),port=A<1;
+   const tgt=P*(DN-1)*DZ;camZ+=(tgt-camZ)*(reduce?1:.09);
+   const R=port?1.15:1.95,CW=port?1.5:1.9,CH=CW*.625,spin=camZ*.12;
+   cards=projects.map((p,i)=>{const z=-(i*DZ+Z0-camZ),a=i*ANG+spin+.6,x=Math.cos(a)*R,y=Math.sin(a)*R*(port?1.25:.82);
+     const near=clamp((z+1.6)/1.4),alpha=(1-near)*clamp((-z-.2)/.6)*clamp((40+z)/6);   /* lewat kamera → memudar */
+     return {i,p,x,y,z,yaw:Math.atan2(x,-z)*.55,pitch:-Math.atan2(y,-z)*.55,alpha}});
+   /* proyek aktif = kartu terdekat di depan kamera */
+   const ai=Math.max(0,Math.min(DN-1,Math.round(camZ/DZ)));setActive(ai);
+   /* hover: kotak proyeksi kartu */
    let best=-1,bz=-1e9;
-   for(const pl of planes){const P2=pl.P;if(pl.hid>.05)continue;const nx=Math.sin(P2.rot),nz=Math.cos(P2.rot);
-     if(nx*(0-P2.x)+nz*(8-P2.z)<=0)continue;const c=Math.cos(P2.rot),s=Math.sin(P2.rot),pts=[];
-     for(const [u,v] of [[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]){const lx=u*SCX,ly=v*SCY;pts.push(proj(c*lx+P2.x+Math.pow(P2.y+ly,2)*.1,ly+P2.y,-s*lx+P2.z))}
-     let inside=false;for(let i=0,j=3;i<4;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>my)!==(yj>my)&&mx<(xj-xi)*(my-yi)/(yj-yi)+xi)inside=!inside}
-     if(inside&&P2.z>bz){bz=P2.z;best=pl.k}}
-   if(best!==hot){hot=best;cv.toggleAttribute("data-hot",hot>=0);if(hot>=0&&!reduce)SFX.tick();const pr=hot>=0?projects[hot%DN]:null;hLabel(pr?`${pr.name} · ${pr.year}`:null)}
-   jbar.style.transform=`scaleX(${P.toFixed(4)})`;
-   gl.clear(gl.COLOR_BUFFER_BIT);
-   {gl.uniform1f(U.uF,F);gl.uniform1f(U.uA,A);gl.uniform1f(U.uSpeed,speed);gl.uniform1f(U.uCol,0);gl.uniform1f(U.uBend,1);
-    [...planes].sort((a,b)=>a.P.z-b.P.z||(b.P.r||0)-(a.P.r||0)).forEach(pl=>{pl.hover+=((pl.k===hot?1:0)-pl.hover)*.12;const P2=pl.P;
-     gl.uniform2f(U.uScale,SCX*P2.sc,SCY*P2.sc);gl.uniform1f(U.uRoll,P2.roll);
-     gl.uniform3f(U.uPos,P2.x,P2.y,P2.z);gl.uniform1f(U.uRot,P2.rot);gl.uniform1f(U.uZoom,1+.05*pl.hover);
-     gl.uniform1f(U.uReveal,(1-pl.hover*.05)*(1-pl.hid));
-     gl.bindTexture(gl.TEXTURE_2D,texs[pl.p]);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0)})}
+   for(const c of cards){if(c.alpha<.3||c.z>-.6)continue;const w=CW/2,h=CH/2;const q1=proj(c.x-w,c.y-h,c.z),q2=proj(c.x+w,c.y+h,c.z);
+     if(mx>=Math.min(q1[0],q2[0])&&mx<=Math.max(q1[0],q2[0])&&my>=Math.min(q1[1],q2[1])&&my<=Math.max(q1[1],q2[1])&&c.z>bz){bz=c.z;best=c.i}}
+   if(best!==hot){hot=best;cv.toggleAttribute("data-hot",hot>=0);if(hot>=0&&!reduce)SFX.tick()}
+   gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.uF,F);gl.uniform1f(U.uA,A);gl.uniform1f(U.uFar,26.);gl.uniform1f(U.uBend,.16);gl.uniform2f(U.uAsp,1,.625);
+   [...cards].sort((a,b)=>a.z-b.z).forEach(c=>{if(c.alpha<=0.002)return;const hv=c.i===hot?1:0,k=1+hv*.04;
+     gl.uniform3f(U.uC,c.x,c.y,c.z);gl.uniform2f(U.uS,CW*k,CH*k);gl.uniform1f(U.uYaw,c.yaw);gl.uniform1f(U.uPitch,c.pitch);
+     gl.uniform1f(U.uAlpha,c.alpha);gl.uniform1f(U.uHov,hv);gl.bindTexture(gl.TEXTURE_2D,texs[c.i]);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0)});
    if(on)requestAnimationFrame(frame)};
  new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was){last=performance.now();requestAnimationFrame(frame)}}).observe(jEl);
  const setM=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=1-(e.clientY-r.top)/r.height*2};
- cv.addEventListener("pointermove",setM);cv.addEventListener("pointerleave",()=>{mx=my=-9;hLabel(null)});
- cv.addEventListener("click",e=>{setM(e);requestAnimationFrame(t=>{frame(t);if(hot>=0){hLabel(null);location.hash="#work-"+pad(hot%DN+1)}})});
+ cv.addEventListener("pointermove",setM);cv.addEventListener("pointerleave",()=>{mx=my=-9});
+ cv.addEventListener("click",e=>{setM(e);requestAnimationFrame(t=>{frame(t);if(hot>=0)location.hash="#work-"+pad(hot+1)})});
+ /* klik penggaris = lompat ke proyek */
+ vxRule.addEventListener("click",e=>{const t=e.target.closest("i");if(!t)return;const y=workY(ticks.indexOf(t));lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:"smooth"})});
 }}
 
 
